@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T-Shirt E-commerce</title>
+      <script>
+        // Optional: theme bootstrapper; persists selection in localStorage
+        (function(){
+          const saved = localStorage.getItem('theme');
+          if(saved === 'modern'){
+            document.documentElement.setAttribute('data-theme','modern');
+          }
+          window.__toggleTheme = function(){
+            const isModern = document.documentElement.getAttribute('data-theme') === 'modern';
+            const next = isModern ? '' : 'modern';
+            if(next){
+              document.documentElement.setAttribute('data-theme', next);
+            } else {
+              document.documentElement.removeAttribute('data-theme');
+            }
+            localStorage.setItem('theme', next || 'beige');
+          }
+        })();
+      </script>
+  </head>
+  <body>
+    <div id="root"></div>
+      <!-- Optional quick theme toggle for demo: press Ctrl+Shift+T in DevTools console: __toggleTheme() -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

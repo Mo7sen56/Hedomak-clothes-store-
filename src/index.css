@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (HSL for better manipulation) */
+@layer base {
+	:root {
+		/* Beige theme (default) */
+		--bg: 40 30% 96%; /* #f7f1e8 */
+		--fg: 24 20% 20%; /* deep brownish */
+		--muted: 30 20% 60%;
+		--card: 36 40% 98%;
+		--border: 30 20% 85%;
+		--ring: 30 70% 60%;
+		--primary: 25 65% 45%; /* warm ochre */
+		--primary-foreground: 0 0% 100%;
+		--accent: 15 55% 45%; /* terracotta */
+		--accent-foreground: 0 0% 100%;
+		--success: 142 40% 45%;
+		--danger: 0 70% 50%;
+	}
+
+	/* Modern (cool) theme */
+	[data-theme="modern"] {
+		--bg: 220 23% 97%;
+		--fg: 222 47% 11%;
+		--muted: 215 16% 47%;
+		--card: 0 0% 100%;
+		--border: 214 32% 91%;
+		--ring: 221 83% 53%;
+		--primary: 221 83% 53%; /* modern blue */
+		--primary-foreground: 0 0% 100%;
+		--accent: 262 83% 58%; /* modern purple */
+		--accent-foreground: 0 0% 100%;
+		--success: 142 71% 45%;
+		--danger: 0 84% 60%;
+	}
+
+	html, body, #root {
+		@apply h-full;
+	}
+
+	body {
+		@apply bg-bg text-fg antialiased;
+	}
+}
+
+/* Utility helpers */
+@layer components {
+	.btn-primary {
+		@apply bg-primary text-primary-foreground hover:opacity-90 transition-colors duration-200 rounded-lg;
+	}
+	.btn-accent {
+		@apply bg-accent text-accent-foreground hover:opacity-90 transition-colors duration-200 rounded-lg;
+	}
+	.card {
+		@apply bg-card border border-border rounded-xl shadow-sm;
+	}
+	.input {
+		@apply bg-white/70 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring px-3 py-2 placeholder:opacity-70;
+	}
+}
